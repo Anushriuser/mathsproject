@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Correlation Calculator</title>
+</head>
+
+<body>
+
+<h2>Correlation Calculator</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <input type="text" name="x" placeholder="Enter X (1 2 3)" required><br><br>
+
+    <input type="text" name="y" placeholder="Enter Y (for cross)"><br><br>
+
+    <input type="radio" name="type" value="auto" required> Autocorrelation
+    <input type="radio" name="type" value="cross"> Cross-correlation<br><br>
+
+    <button type="submit">Calculate</button>
+</form>
+
+{% if result %}
+<h3>Result:</h3>
+<p>Lags: {{ lags }}</p>
+<p>Correlation: {{ result }}</p>
+{% endif %}
+
+</body>
+</html>
